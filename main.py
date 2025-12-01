@@ -1,12 +1,25 @@
 import cv2
 import mediapipe as mp
 import time
+import numpy as np
+from pycaw.pycaw import AudioUtilities, IAudioEndpointVolume
 
 # Initialize MediaPipe Hands
 mp_hands = mp.solutions.hands
 mp_drawing = mp.solutions.drawing_utils
 mp_drawing_styles = mp.solutions.drawing_styles
 hands = mp_hands.Hands()
+
+# Initialize Audio System
+devices = AudioUtilities.GetSpeakers()
+volume = devices.Activate(IAudioEndpointVolume)
+
+# Get volume range
+volRange = volume.GetVolumeRange()
+minVol = volRange[0]
+maxVol = volRange[1]
+
+print(f"Volume Range: Min = {minVol} dB, Max = {maxVol} dB")
 
 # Open the default webcam (index 0)
 cap = cv2.VideoCapture(0)
